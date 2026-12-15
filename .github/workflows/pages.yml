@@ -1,0 +1,19 @@
+name: Publish YouTweak
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pages:
+    if: github.repository == 'xlch88/YouTweak' && github.ref == 'refs/heads/main'
+    uses: xlch88/YouTubeTweak/.github/workflows/pages.yml@website
+    with:
+      safari: true
