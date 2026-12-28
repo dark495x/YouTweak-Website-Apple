@@ -7,6 +7,7 @@ on:
         type: string
   push:
     branches: [main]
+    paths: [release.txt]
 
 permissions:
   contents: read
@@ -15,7 +16,7 @@ permissions:
 
 jobs:
   pages:
-    if: github.repository == 'dark495x/YouTweak-Website-Apple' && github.ref == 'refs/heads/main'
+    if: github.repository_id == '1497348834' && github.ref == 'refs/heads/main'
     uses: dark495x/YouTweak/.github/workflows/pages.yml@website
     with:
       safari: true
