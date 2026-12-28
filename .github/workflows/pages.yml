@@ -1,10 +1,12 @@
 name: Publish YouTweak
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Expected latest stable release
+        type: string
   push:
     branches: [main]
-  schedule:
-    - cron: "17,47 * * * *"
 
 permissions:
   contents: read
@@ -13,7 +15,8 @@ permissions:
 
 jobs:
   pages:
-    if: github.repository == 'xlch88/YouTweak-Website-Apple' && github.ref == 'refs/heads/main'
-    uses: xlch88/YouTweak/.github/workflows/pages.yml@website
+    if: github.repository == 'dark495x/YouTweak-Website-Apple' && github.ref == 'refs/heads/main'
+    uses: dark495x/YouTweak/.github/workflows/pages.yml@website
     with:
       safari: true
+      tag: ${{ inputs.tag }}
